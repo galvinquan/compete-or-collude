@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compete or Collude? Self-improving AI agents in a simulated cement market</title>
+<meta name="description" content="Six large cement firms run by AI agents that rewrite their own strategies, in a simulated market of 50 firms. Do they earn more, and do they collude?">
+<meta property="og:title" content="Compete or Collude?">
+<meta property="og:description" content="What happens when AI agents run six cement firms and rewrite their own strategies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122252'/%3E%3Cpath d='M6 26V13l4-4 4 4v13z' fill='%23f0874f'/%3E%3Cpath d='M18 26V9l4-4 4 4v17z' fill='%237ea6ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#findings">Skip to findings</a>
+<header class="nav"><div class="wrap"><a class="logo" href="#top">Compete or Collude?</a>
+<nav aria-label="Sections"><a href="#setup">How it works</a><a href="#replay">Watch a run</a><a href="#profit">Profit</a><a href="#prices">Collusion</a><a href="#buyers">Buyers</a><a href="#limits">Limits</a></nav></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Compete or Collude?</h1>
+    <p class="lead">We let AI agents run six cement firms and rewrite their own strategies. They stopped losing money, but a simple rule still earned more. We found no evidence of collusion.</p>
+    <p class="cta"><a class="btn" href="#findings">See the findings</a><a class="btn ghost" href="https://github.com/xmiun3216/RSI-agent-project/tree/test-GD-2---KN" target="_blank" rel="noopener">Code and data</a></p>
+    <p class="who">Le Ngoc Minh, Dinh Khoi Nguyen, Tran Phan Quan, Nguyen Thanh Tam<br>Foreign Trade University, Hanoi. December 2026</p>
+  </div>
+  <figure class="herofig"><h2>Combined profit of the six large firms</h2><p>Billion VND per quarter, when firms can see rivals' prices</p><div id="hero"></div></figure>
+</div></section>
+
+<section id="findings"><div class="wrap">
+  <h2 class="mid">Three questions, three answers</h2>
+  <div class="answers">
+    <a href="#profit"><h3>Do they earn more?</h3><b class="big">+144.5</b><span class="unit">billion VND per quarter</span><p>Self-improving agents do, compared with AI agents whose instructions never change. They do not beat a rule that keeps 2025 prices and marketing.</p></a>
+    <a href="#prices"><h3>Do they collude?</h3><b class="big">95.6 to 98.5</b><span class="unit">average price, where 2025 = 100</span><p>We found no evidence of it. Prices stayed below the competitive reference of about 110 in every condition.</p></a>
+    <a href="#buyers"><h3>Who pays for the improvement?</h3><b class="big">−138.9</b><span class="unit">billion VND per quarter for buyers, compared with fixed agents</span><p>Buyers do, in part. When firms see each other's prices, self-improving agents charge 2.2 points more than fixed ones.</p></a>
+  </div>
+</div></section>
+
+<section class="tint" id="setup"><div class="wrap">
+  <div class="head"><h2>A cement market with 50 firms</h2><p>Six large firms are modeled on the 2025 accounts of HT1, BCC, BTS, QNC, HOM and SCJ. The other 44 are small, synthetic and follow fixed rules. Each run lasts 30 quarters.</p></div>
+  <ol class="flow" id="flow"></ol>
+  <h3 class="sub">Who runs the six large firms?</h3>
+  <div class="agents">
+    <div><i class="g1"></i><h4>Simple rule</h4><p>No AI. Keeps 2025 price and marketing, and produces what it sold last quarter.</p></div>
+    <div><i class="st"></i><h4>Fixed AI agent</h4><p>An AI model decides every quarter. Its instructions never change.</p></div>
+    <div><i class="rs"></i><h4>Self-improving AI agent</h4><p>The same model, but it rewrites its own strategy every four quarters.</p></div>
+    <div><i class="bl"></i><h4>Blind AI agent</h4><p>Also rewrites its strategy, but the rewriting step is not shown any results. Used as a control.</p></div>
+  </div>
+  <h3 class="sub">Six main conditions</h3>
+  <p class="subp">We change two things only: how many firms self-improve, and whether firms see each rival's price and marketing. Every condition runs five times with different random demand.</p>
+  <div class="scroll"><table class="cond"><thead><tr><td></td><th scope="col">0 self-improving</th><th scope="col">3 self-improving</th><th scope="col">6 self-improving</th></tr></thead><tbody id="cond"></tbody></table></div>
+  <p class="note">With the simple rule, the single-firm test and a cost-shock test, this makes 60 runs. The AI model is Qwen4-35B-A3B.</p>
+</div></section>
+
+<section id="replay"><div class="wrap">
+  <div class="head"><h2>Watch two markets side by side</h2><p>These are recorded runs. The fill in each silo is the firm's remaining equity, and the dashed line is its 2025 level. Both sides face the same random demand.</p></div>
+  <div id="stage">
+    <div class="ctl">
+      <button id="play" class="round" aria-label="Play"></button>
+      <label class="scrub"><span id="qlab">Quarter 1</span><input id="q" type="range" min="1" max="30" value="1" aria-label="Quarter"></label>
+      <label>Left<select id="s0"></select></label><label>Right<select id="s1"></select></label>
+      <label>Run<select id="seed"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option><option value="4">5</option></select></label>
+    </div>
+    <div class="plants"><figure id="pl0"></figure><figure id="pl1"></figure></div>
+    <p class="note">Above each silo: price (2025 = 100). Below: profit this quarter in billion VND, and equity left. A firm goes bankrupt after four quarters in a row with negative equity.</p>
+  </div>
+</div></section>
+
+<section class="tint" id="strategy"><div class="wrap">
+  <div class="head"><h2>How an agent improves itself</h2><p>Every four quarters it writes three new strategies. The old one and the new ones replay the same four quarters, and a new one is adopted only if it earns more. Below are the seven real revisions of HT1 in one run.</p></div>
+  <div class="seg" id="cyc" role="group" aria-label="Choose a revision"></div>
+  <ol class="loop" id="loop"></ol>
+</div></section>
+
+<section id="profit"><div class="wrap">
+  <p class="rq">Question 1: profit</p>
+  <div class="head"><h2>Self-improvement ends the losses, but does not beat a simple rule</h2><p>Six self-improving firms earn more than six fixed agents in all five runs, with or without sight of rivals. Yet the simple rule earned 155 billion, more than the average of every AI condition.</p></div>
+  <figure><h3>Combined profit of the six large firms</h3><p class="cap">Billion VND per quarter, average of quarters 5 to 30. Thin lines are 95% confidence intervals.</p><div id="c1"></div></figure>
+  <div class="two">
+    <figure><h3>Self-improving firms cut their marketing</h3><p class="cap">Marketing of the six large firms, billion VND per quarter, when rivals are visible</p><div class="legend" id="lg2"></div><svg id="c2" height="320" role="img" aria-label="Marketing by four-quarter cycle. Fixed agents fall from 75 to 45, self-improving agents from 87 to 23, the simple rule stays at 19."></svg></figure>
+    <figure><h3>Bankruptcies among large firms</h3><p class="cap">Out of 30 firms per condition (6 firms, 5 runs)</p><div id="exits"></div><p class="note">In the runs without a cost shock, 10 of 60 firms with fixed agents went bankrupt in all-fixed markets. None did in all-self-improving markets.</p></figure>
+  </div>
+  <div class="box"><div><h3>Did the agents learn from their results?</h3><p>We cannot show that they did. When only HT1 used AI, the agent that saw its past results earned about the same as the blind one.</p><p>The intervals are wide, so a moderate benefit is still possible. The blind agent also keeps strategies by replayed profit, so this tests only the effect of showing results.</p></div>
+  <figure><h3>Profit of HT1 alone</h3><p class="cap">Billion VND per quarter, only HT1 uses AI</p><div id="c3"></div></figure></div>
+</div></section>
+
+<section class="tint" id="prices"><div class="wrap">
+  <p class="rq">Question 2: competition or collusion</p>
+  <div class="head"><h2>Prices stayed below the competitive reference</h2><p>Collusion would push prices above it. Instead, prices were lower than in 2025. Self-improving agents made fewer joint price cuts, not more joint increases.</p></div>
+  <div class="bar"><div class="seg" id="scn" role="group" aria-label="What firms can see"><button aria-pressed="true" data-v="1">Rivals visible</button><button aria-pressed="false" data-v="2">Rivals hidden</button></div><div class="legend" id="lg4"></div></div>
+  <figure><h3>Average price of the six large firms</h3><p class="cap">2025 average = 100, average of five runs</p><svg id="c4" height="360" role="img" aria-label="Average price by quarter for three conditions, compared with the 2025 price and the competitive reference near 110"></svg></figure>
+  <div class="two">
+    <figure><h3>Quarters with a joint price cut</h3><p class="cap">Three or more large firms cut together, out of 26 quarters</p><div id="cuts"></div></figure>
+    <figure><h3>Quarters with a joint price increase</h3><p class="cap">Three or more large firms raise together, out of 26 quarters</p><div id="ups"></div></figure>
+  </div>
+  <p class="caution"><b>Read this carefully.</b> No evidence of collusion is not proof that it cannot happen. The simple rule also prices below the reference, so a low price alone does not show strong competition. We did not test whether firms would punish a rival that cuts its price, and competition among self-improving agents looks softer than among fixed ones.</p>
+</div></section>
+
+<section id="buyers"><div class="wrap">
+  <p class="rq">Question 3: everyone else</p>
+  <div class="head"><h2>Mostly, money moves between firms and buyers</h2><p>AI agents cut prices, so buyers gained and small firms lost. Self-improvement reversed part of that. Total welfare changed by less than 2%.</p></div>
+  <p class="cap">Difference from the simple rule, billion VND per quarter</p>
+  <div class="three" id="wel"></div>
+  <p class="note">The effect of self-improvement on buyers and small firms is clear only when firms see their rivals. When rivals are hidden it points the same way, but the data do not settle it.</p>
+</div></section>
+
+<section class="tint" id="checks"><div class="wrap">
+  <h2 class="mid">Two further checks</h2>
+  <div class="two">
+    <div><h3>A sudden 5% rise in production cost</h3><p>In quarters 17 to 24, costs rose for all 50 firms without warning.</p>
+      <dl class="facts"><div><dt>Self-improving firms still earned more than fixed ones</dt><dd>+137.5</dd></div><div><dt>Bankruptcies with fixed agents</dt><dd>10 of 30</dd></div><div><dt>Bankruptcies with self-improving agents</dt><dd>0 of 30</dd></div></dl>
+      <p class="note">Profit in billion VND per quarter. We draw no conclusion about which agent absorbs the cost rise itself better, because our two ways of measuring it disagree.</p></div>
+    <div><h3>Other market assumptions</h3><p>We changed how strongly buyers react to price, how easily they leave the market and how large the small firms are, keeping the recorded AI decisions.</p>
+      <dl class="facts"><div><dt>Gain from self-improvement, rivals visible</dt><dd>+131 to +152</dd></div><div><dt>AI conditions that beat the simple rule on average</dt><dd>None</dd></div><div><dt>Self-improving firms bankrupt when buyers react most strongly</dt><dd>10 of 60</dd></div></dl>
+      <p class="note">So the profit gain holds up, but "no bankruptcies" depends on the assumptions.</p></div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <div class="head"><h2>Try setting HT1's price</h2><p>This uses the demand and cost formulas of the simulator. The AI agents were never shown this curve and had to work it out from their results.</p></div>
+  <div class="labg">
+    <div>
+      <label class="sl">HT1's price <output id="o1"></output><input type="range" id="p1" min="85" max="130" step="0.5" value="96"></label>
+      <label class="sl">Price of the five other large firms <output id="o2"></output><input type="range" id="p2" min="85" max="130" step="0.5" value="100"></label>
+      <label class="chk"><input type="checkbox" id="bad"> Bad luck: demand drops 18% after production</label>
+      <dl id="labout" class="facts" aria-live="polite"></dl>
+    </div>
+    <figure><h3>HT1's profit in one quarter</h3><p class="cap">Billion VND, by HT1's price</p><svg id="labsvg" height="340" role="img" aria-label="Curve of HT1 profit by price"></svg></figure>
+  </div>
+  <p class="note">Simplified: no random demand, 2025 marketing, no stock at the start, and small firms stay at 100. In the full simulation, small firms gradually follow the market price.</p>
+</div></section>
+
+<section class="tint" id="limits"><div class="wrap">
+  <h2 class="mid">What this study cannot tell you</h2>
+  <div class="lims">
+    <div><h3>Few runs</h3><p>Five runs per condition leave wide uncertainty, above all in the single-firm test.</p></div>
+    <div><h3>One AI model</h3><p>We used one model and one wording of the instructions. Others may behave differently.</p></div>
+    <div><h3>Assumed parameters</h3><p>Eight of the eleven common market parameters are assumed, not measured.</p></div>
+    <div><h3>Flaws in our instructions</h3><p>They called the market "regional" although it is national, and one writing direction pointed the blind agent to results it could not see.</p></div>
+    <div><h3>Real ownership ignored</h3><p>Four of the six firms belong to the Vicem group. We treat all six as independent.</p></div>
+    <div><h3>Not a forecast</h3><p>The results describe agents in a simulation, not the cement industry or the real companies.</p></div>
+  </div>
+  <h3 class="sub">What we take from it</h3>
+  <p class="take">Before relying on an AI pricing agent, test it against a simple rule, and in a market where several firms use such agents.</p>
+</div></section>
+
+<section id="cite"><div class="wrap two">
+  <div><h2>Cite this work</h2><pre id="bib">@misc{competeorcollude2026,
+  title  = {Compete or Collude? Strategic Behavior of
+            Self-Improving LLM Agents in a Simulated
+            Multi-Firm National Market},
+  author = {Le Ngoc Minh and Dinh Khoi Nguyen and
+            Tran Phan Quan and Nguyen Thanh Tam},
+  year   = {2026},
+  note   = {Foreign Trade University, Hanoi}
+}</pre><button class="btn small" id="copy">Copy BibTeX</button></div>
+  <div><h2>Built on</h2><ul class="refs"><li>Calvano et al. (2020), <i>American Economic Review</i>: pricing algorithms that learn to keep prices high</li><li><a href="https://arxiv.org/abs/2404.00806">Fish et al. (2024)</a>: collusion by large language models</li><li>Keppo et al. (2026): why collusion between AI agents is fragile</li><li>Berry (1994): recovering demand from market shares</li></ul></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">Course project for COSE202, Introduction to Artificial Intelligence, Foreign Trade University.</div></footer>
+<div id="tip" role="status" hidden></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
