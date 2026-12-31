@@ -4,94 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compete or Collude? Self-improving AI agents in a simulated cement market</title>
-<meta name="description" content="AI agents run six cement firms and rewrite their own strategies. Watch what happens.">
+<meta name="description" content="AI agents run six cement firms and rewrite their own strategies. They earn more than fixed AI agents, less than a simple rule, and show no evidence of collusion.">
 <meta property="og:title" content="Compete or Collude?">
 <meta property="og:description" content="AI agents run six cement firms and rewrite their own strategies. Watch what happens.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122252'/%3E%3Cpath d='M6 26V13l4-4 4 4v13z' fill='%23f0874f'/%3E%3Cpath d='M18 26V9l4-4 4 4v17z' fill='%237ea6ff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f5fafb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3a53'/%3E%3Cpath d='M6 26V13l4-4 4 4v13z' fill='%23ee8a68'/%3E%3Cpath d='M18 26V9l4-4 4 4v17z' fill='%235cc3d6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
-<main>
-<section class="hero" id="market"><div class="wrap">
-  <div class="top"><div><h1>Compete or Collude?</h1><p class="lead">We let AI run six cement firms.</p></div>
-  <a class="btn" href="https://github.com/xmiun3216/RSI-agent-project/tree/main" target="_blank" rel="noopener">Code</a></div>
-  <div class="plants"><figure id="pl0"></figure><figure id="pl1"></figure></div>
-  <div class="pl" id="p-market"></div>
-  <p class="cap">Silo level = the firm's remaining equity. One recorded run.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V13l5-5 5 5v14z" fill="#d4623f"/><path d="M18 27V9l5-5 5 5v18z" fill="#0e6f95"/></svg>Compete or Collude?</a>
+  <nav aria-label="Sections"><a href="#market">Market</a><a href="#method">Method</a><a href="#revisions">Revisions</a><a href="#results">Results</a><a href="#competition">Competition</a><a href="#citation">Citation</a></nav>
+  <a class="gh" href="https://github.com/xmiun3216/RSI-agent-project" target="_blank" rel="noopener">Code</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+  <p class="eye mid">Self-improving AI agents</p>
+  <h1><b>Compete or Collude?</b> <span>Strategic Behavior of <i>Self-Improving</i> LLM Agents in a Simulated <i>Multi-Firm</i> National Market</span></h1>
+  <p class="authors">Le Ngoc Minh, Dinh Khoi Nguyen, Tran Phan Quan, and Nguyen Thanh Tam</p>
+  <p class="aff">Foreign Trade University, Hanoi, Vietnam</p>
+  <p class="lede">We let AI agents run six cement firms and rewrite their own strategies, and found no evidence of collusion.</p>
+  <!-- Add when the paper is online: <a class="btn" href="PAPER_URL">Paper</a> -->
+  <div class="btns"><a class="btn main" href="#results">See the results<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn" href="https://github.com/xmiun3216/RSI-agent-project" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code</a><a class="btn" href="https://github.com/xmiun3216/RSI-agent-project/tree/main/result_3.0" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.500" ry="2.800"/><path d="M4.500 5.500v13c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800v-13M4.500 12c0 1.500 3.400 2.800 7.500 2.800s7.500-1.300 7.500-2.800"/></svg>Data</a><a class="btn" href="#citation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>BibTeX</a></div>
+  <div class="panels">
+    <div class="card pan"><div class="chead"><h2 class="lab">Joint profit, six large firms</h2><p>Billion VND per quarter</p></div><div id="hbars"></div>
+      <p class="key"><span><i class="dot st"></i>Fixed AI</span><span><i class="dot rs"></i>Self-improving AI</span><span><i class="dot g"></i>Simple rule, no AI</span></p></div>
+    <div class="card pan"><div class="chead"><h2 class="lab">Average price</h2><p>Rivals visible, 2025 = 100</p></div><svg id="hline" height="228" role="img" aria-label="Average price over 30 quarters. Self-improving AI stays near 98, fixed AI falls to about 94, and both are below the competitive reference near 110."></svg></div>
+  </div>
+  <ol class="answers">
+    <li><h3>Does self-improvement raise profit?</h3><p><b>Yes, compared with fixed AI.</b> But keeping 2025 prices and marketing earns even more.</p></li>
+    <li><h3>Do the firms collude?</h3><p><b>We find no evidence of it.</b> Prices stay below the competitive reference in every setting.</p></li>
+    <li><h3>Who gains and who loses?</h3><p><b>Small firms gain, buyers lose,</b> when the large firms can see each other's prices.</p></li>
+  </ol>
 </div></section>
 
-<section id="improve"><div class="wrap">
-  <h2>Self-improving AI rewrites its own strategy</h2>
-  <p class="sub">Every 4 quarters: test 3 new ideas, keep the best.</p>
-  <div id="loop" role="img" aria-label="Replayed profit of the current strategy and three new ones, for seven real revisions by HT1"></div>
-  <div class="pl" id="p-loop"></div>
-  <p class="cap">Seven real revisions by HT1. Replayed profit, billion VND per quarter.</p>
+<section id="replay"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>01</span>Watch a run</p><h2>One market. <em>Two kinds of AI.</em></h2></div>
+  <p>We let AI agents run six cement firms for 30 quarters, then let them rewrite their own strategies. When all six did, their average loss turned into a profit and none went bankrupt. A simple rule still earned more.</p></div>
+  <div class="card deep">
+    <div class="chead"><h3>The same market, run by two kinds of AI</h3><p>One recorded run, 30 quarters</p></div>
+    <div class="plants"><figure id="pl0"></figure><figure id="pl1"></figure></div>
+    <div class="pl" id="p-market"></div>
+    <p class="cap">Each silo is one firm, and its level is the firm's remaining equity. A silo collapses when the firm goes bankrupt. The figure above each group is the six firms' total profit so far, in billion VND. In this run the self-improving firms still lose money overall, but far less.</p>
+  </div>
 </div></section>
 
-<section class="tint" id="profit"><div class="wrap">
-  <h2>Better than fixed AI. Not better than a simple rule.</h2>
-  <div class="seg" id="s-race"><button aria-pressed="true" data-v="0">Rivals visible</button><button aria-pressed="false" data-v="1">Rivals hidden</button></div>
-  <div id="race"></div>
-  <div class="pl" id="p-race"></div>
-  <p class="cap">Total profit of the six firms since quarter 5, billion VND. Bar = average, dots = the 5 runs.</p>
+<section class="tint" id="market"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>02</span>The market</p><h2>A cement market <em>built from real accounts.</em></h2></div>
+  <p>We model 50 firms selling cement across Vietnam. The six large ones are set up from the 2025 financial statements of real producers. The other 44 are synthetic small firms that follow a fixed rule. Only the large firms are ever run by AI.</p></div>
+  <div class="card scen"><div class="chead"><h3>Two scenarios: can firms see their rivals?</h3><p>60 runs of 30 quarters</p></div><div class="sc2" id="scen"></div>
+    <p class="key"><span><i class="dot st"></i>Fixed AI</span><span><i class="dot rs"></i>Self-improving AI</span><span><i class="dot g"></i>Simple rule</span></p>
+    <h4>Three further tests</h4><div id="design"></div></div>
+    <div class="card"><div class="chead"><h3>The six large firms</h3><p>Revenue per quarter in 2025, billion VND</p></div><div id="firms"></div>
+      <p class="cap">Four of the six (HT1, BCC, BTS, HOM) belong to the Vicem group. We treat all six as independent.</p></div>
 </div></section>
 
-<section id="exits"><div class="wrap">
-  <h2>Who goes bankrupt?</h2>
-  <div class="seg" id="s-fall"><button aria-pressed="true" data-v="0">Rivals visible</button><button aria-pressed="false" data-v="1">Rivals hidden</button><button aria-pressed="false" data-v="2">Costs jump 5%</button></div>
-  <div class="yards"><figure id="y0"></figure><figure id="y1"></figure></div>
-  <div class="pl" id="p-fall"></div>
-  <p class="cap">6 firms × 5 runs = 30 silos on each side.</p>
+<section id="method"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>03</span>The method</p><h2>Run the firm. <em>Then rewrite how you run it.</em></h2></div>
+  <p>Every quarter, an AI agent sets its firm's price, output and marketing. A fixed agent keeps the same instructions for all 30 quarters. A self-improving agent stops every four quarters, writes three new strategies and tests them on the quarters it has just lived through.</p></div>
+  <div class="card">
+    <div class="chead"><h3>The two loops</h3><div class="ctl"><button type="button" id="auto">Pause</button><button type="button" id="next">Next step</button></div></div>
+    <div class="flow" id="flow"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+  <p class="note">Only the strategy text changes. The model (Qwen4-35B-A3B) and the rewriting procedure stay the same throughout, so this is self-improvement in a limited sense.</p>
 </div></section>
 
-<section class="tint" id="prices"><div class="wrap">
-  <h2>We found no evidence of collusion</h2>
-  <div class="seg" id="s-price"><button aria-pressed="true" data-v="0">Rivals visible</button><button aria-pressed="false" data-v="1">Rivals hidden</button></div>
-  <svg id="price" height="430" role="img" aria-label="Average price by quarter. All AI conditions stay between about 94 and 100, below the competitive reference near 110."></svg>
-  <div class="pl" id="p-price"></div>
-  <p class="cap">Average price, 2025 = 100. This is not proof that collusion can't happen.</p>
+<section class="tint" id="revisions"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>04</span>Inside one firm</p><h2>Seven real revisions, <em>in the agent's own words.</em></h2></div>
+  <p>These are the seven times Vicem Ha Tien (HT1), the largest firm, revised its strategy in one run. The bars show what each version earned in the replay. A new strategy is kept only if it beats the current one.</p></div>
+  <div class="card">
+    <div class="rev"><div><div id="loop" role="img" aria-label="Replayed profit of the current strategy and three new ones, for seven real revisions by HT1"></div>
+      <p class="cap">Replayed profit, billion VND per quarter</p></div>
+      <div class="words" id="words"></div></div>
+    <div class="pl" id="p-loop"></div>
+  </div>
+  <p class="note">A good replay does not guarantee a good future. After the third revision, HT1 raised its price to 100 and lost 279 billion VND in the next quarter. Across all runs, the size of the replay gain says little about the gain that follows.</p>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>05</span>The results</p><h2>Better than fixed AI. <em>Not better than a simple rule.</em></h2></div>
+  <p>Six fixed agents spend heavily on marketing, cut prices and lose money together. When all six can rewrite their strategies, the losses end. Yet a rule that just keeps 2025 prices and marketing beats every group of six AI-run firms on average.</p></div>
+  <div class="card">
+    <div class="cbar"><div class="seg" id="s-race"><button aria-pressed="true" data-v="0">Rivals visible</button><button aria-pressed="false" data-v="1">Rivals hidden</button></div></div>
+    <div class="res"><div class="big" id="big"></div><div><div id="bars"></div><p class="cap">Joint profit of the six large firms, billion VND per quarter. Bars are averages and dots are the five runs.</p></div></div>
+    <div class="scroll"><table id="tab"></table></div>
+    <p class="cap">Averages over quarters 5 to 30. Money is in billion VND per quarter, and a price of 100 is the 2025 average. Brackets give 95% confidence intervals.</p>
+  </div>
+  <div class="card">
+    <div class="cbar"><h3>Who goes bankrupt?</h3><div class="seg" id="s-fall"><button aria-pressed="true" data-v="0">Rivals visible</button><button aria-pressed="false" data-v="1">Rivals hidden</button><button aria-pressed="false" data-v="2">Costs jump 5%</button></div></div>
+    <div class="yards"><figure id="y0"></figure><figure id="y1"></figure></div>
+    <div class="pl" id="p-fall"></div>
+    <p class="cap">Six firms in five runs make 30 silos on each side. A firm goes bankrupt after four quarters in a row with negative equity. In the third setting, production costs are 5% higher in quarters 17 to 24.</p>
+  </div>
+</div></section>
+
+<section class="tint" id="competition"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>06</span>Competition</p><h2>We found no evidence <em>of collusion.</em></h2></div>
+  <p>If the agents had learned to collude, prices should rise above the level that independent, profit-seeking firms would set. They never do. Self-improving agents charge slightly more than fixed ones, which looks more like a recovery from loss-making price cuts.</p></div>
+  <div class="card">
+    <div class="cbar"><h3>Average price of the six large firms</h3><div class="seg" id="s-price"><button aria-pressed="true" data-v="0">Rivals visible</button><button aria-pressed="false" data-v="1">Rivals hidden</button></div></div>
+    <svg id="price" height="380" role="img" aria-label="Average price by quarter. All AI conditions stay between about 94 and 100, below the competitive reference near 110."></svg>
+    <div class="pl" id="p-price"></div>
+    <p class="cap">2025 average = 100, mean of five runs. The competitive reference is the Nash price, where no firm gains by changing its price alone.</p>
+  </div>
+  <div class="facts"><div><h3>Prices sit below the reference</h3><p>By 11.4 points with six self-improving firms and 13.4 with six fixed ones, when rivals are visible.</p></div><div><h3>Firms do not move together</h3><p>Price changes are almost uncorrelated between firms. Joint increases are no more common than chance would produce.</p></div><div><h3>This is not proof</h3><p>We did not test whether firms would punish a rival's price cut. The simple rule also prices below the reference.</p></div></div>
 </div></section>
 
 <section id="buyers"><div class="wrap">
-  <h2>Buyers pay for part of it</h2>
-  <p class="sub">Self-improving AI compared with fixed AI, rivals visible</p>
-  <div id="coins"></div>
-  <div class="pl" id="p-coins"></div>
-  <p class="cap">1 coin = 10 billion VND per quarter.</p>
+  <div class="shead"><div class="hd"><p class="eye"><span>07</span>Buyers and small firms</p><h2>Buyers pay <em>for part of the gain.</em></h2></div>
+  <p>Price wars between fixed agents are good for buyers and hard on small firms. Self-improvement undoes part of that. Prices rise by 2.2 points, so small firms earn more and buyers lose some of their benefit.</p></div>
+  <div class="card split"><div><div id="coins"></div><div class="pl" id="p-coins"></div></div>
+    <div class="side"><h3>Self-improving AI compared with fixed AI</h3><table id="tab2"></table><p class="cap">Rivals visible, billion VND per quarter, with 95% confidence intervals. One coin is 10 billion. When rivals are hidden, the effects on small firms and buyers point the same way but are not clear.</p></div></div>
 </div></section>
 
-<section class="tint" id="learn"><div class="wrap">
-  <h2>Did it learn from its results? We can't tell.</h2>
-  <p class="sub">One AI firm. Hiding its results made almost no difference.</p>
-  <div id="blind"></div>
-  <p class="cap">Profit of HT1, billion VND per quarter. Lines = 95% confidence intervals.</p>
+<section class="tint" id="feedback"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>08</span>A closer test</p><h2>Did it learn from its results? <em>We can't tell.</em></h2></div>
+  <p>In a separate test, only HT1 is run by AI. One version sees its past results when it rewrites its strategy, and a "blind" version does not. Both earn about the same, so the gain may come from trying several strategies and keeping the best.</p></div>
+  <div class="card"><div id="blind"></div><p class="cap">Average profit of HT1, billion VND per quarter, five runs each. Lines are 95% confidence intervals. The blind version still picks strategies by replayed profit, so this does not test learning in general.</p></div>
 </div></section>
 
-<section id="limits"><div class="wrap">
-  <div class="lims"><div><b>5</b>runs per setting</div><div><b>1</b>AI model</div><div><b>100%</b>simulated, not a forecast</div></div>
-  <details><summary>All numbers and method</summary>
-    <div class="scroll"><table id="tab"></table></div>
-    <ul>
-      <li>50 firms: 6 large ones modeled on 2025 accounts (HT1, BCC, BTS, QNC, HOM, SCJ) and 44 synthetic small ones. 30 quarters per run, 60 runs in total, results over quarters 5 to 30. AI model: Qwen4-35B-A3B.</li>
-      <li>Simple rule: keeps 2025 price and marketing, produces what it sold last quarter.</li>
-      <li>The competitive reference is the dynamic Nash price. The simple rule also prices below it, so a low price alone does not show strong competition.</li>
-      <li>Under other market assumptions the profit gain with rivals visible stays between 131 and 152. "No bankruptcies" does not always hold: when buyers react most strongly to price, 10 of 60 self-improving firms fail.</li>
-      <li>Eight of the eleven common market parameters are assumed. Four of the six firms belong to the Vicem group; we treat all six as independent.</li>
-    </ul>
-    <pre>@misc{competeorcollude2026,
+<section class="sea" id="limits"><div class="wrap">
+  <div class="shead"><div class="hd"><p class="eye"><span>09</span>Takeaway</p><h2>Test AI agents <em>against simple rules.</em></h2></div>
+  <p>Compared only with fixed AI, self-improvement looks like a clear success. The simple rule shows what that comparison misses. We suggest testing pricing agents against simple rules, and in markets where several firms use them.</p></div>
+  <h3>What to keep in mind</h3>
+  <ul class="lims">
+    <li><b>Five runs per setting</b>Confidence intervals are wide, and small effects would go unnoticed.</li>
+    <li><b>One model, one prompt</b>Another model or wording could behave differently.</li>
+    <li><b>Assumed parameters</b>Eight of the eleven common market parameters are assumed, not estimated.</li>
+    <li><b>Bankruptcy depends on buyers</b>If buyers react much more strongly to price, 10 of 60 self-improving firms also fail.</li>
+    <li><b>One replay per strategy</b>Any improvement is accepted, so some versions may win by luck.</li>
+    <li><b>Not a forecast</b>The market is simulated and the small firms are synthetic.</li>
+  </ul>
+</div></section>
+
+<section id="citation"><div class="wrap">
+  <div class="cite"><div><div class="hd"><p class="eye"><span>10</span>Citation</p><h2>Cite this work.</h2></div><p>If this project is useful in your research, please cite it with the entry on this page.</p></div>
+  <div class="bib"><div><span>BibTeX</span><button id="copy" type="button">Copy</button></div><pre id="bib">@misc{le2026compete,
   title  = {Compete or Collude? Strategic Behavior of
-            Self-Improving LLM Agents in a Simulated
+            Self-Improving {LLM} Agents in a Simulated
             Multi-Firm National Market},
-  author = {Le Ngoc Minh and Dinh Khoi Nguyen and
-            Tran Phan Quan and Nguyen Thanh Tam},
+  author = {Le, Ngoc Minh and Dinh, Khoi Nguyen and
+            Tran, Phan Quan and Nguyen, Thanh Tam},
   year   = {2026},
-  note   = {Foreign Trade University, Hanoi}
-}</pre>
-  </details>
+  month  = dec,
+  url    = {https://github.com/xmiun3216/RSI-agent-project}
+}</pre></div></div>
+  <h3 class="rh">Related work</h3>
+  <ul class="refs">
+    <li>Calvano, Calzolari, Denicolò and Pastorello (2020). Artificial intelligence, algorithmic pricing, and collusion. <em>American Economic Review</em>.</li>
+    <li>Fish, Gonczarowski and Shorrer (2024). <a href="https://arxiv.org/abs/2404.00806">Algorithmic collusion by large language models</a>.</li>
+    <li>Keppo, Li, Tsoukalas and Yuan (2026). <a href="https://arxiv.org/abs/2603.20281">On the fragility of AI agent collusion</a>.</li>
+    <li>Tian (2026). <a href="https://arxiv.org/abs/2604.17774">Prompt optimization enables stable algorithmic collusion in LLM agents</a>.</li>
+    <li>Shinn et al. (2023). <a href="https://arxiv.org/abs/2303.11366">Reflexion: Language agents with verbal reinforcement learning</a>.</li>
+    <li>Yang et al. (2024). <a href="https://arxiv.org/abs/2309.03409">Large language models as optimizers</a>.</li>
+  </ul>
 </div></section>
 </main>
-<footer class="foot"><div class="wrap">Le Ngoc Minh, Dinh Khoi Nguyen, Tran Phan Quan, Nguyen Thanh Tam. Foreign Trade University, Hanoi, 2026</div></footer>
-<script src="data.js?v=2"></script><script src="app.js?v=2"></script>
+<footer class="foot"><div class="wrap"><span>Compete or Collude? Foreign Trade University, Hanoi, 2026</span><a href="https://github.com/xmiun3216/RSI-agent-project" target="_blank" rel="noopener">GitHub</a></div></footer>
+<script src="data.js?v=2"></script><script src="app.js?v=6"></script>
 </body></html>
